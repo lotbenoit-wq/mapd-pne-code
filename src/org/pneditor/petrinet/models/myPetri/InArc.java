@@ -26,7 +26,7 @@ public class InArc extends Arc{
      * @return true if the place holds at least as many tokens as the weight
      */
     public boolean isActive(){
-        return this.getPlace().getToken() >= this.getWeight();
+        return this.getPlace().getTokens() >= this.getWeight();
     }
     
     /**
@@ -35,10 +35,12 @@ public class InArc extends Arc{
      * @throws IllegalArgumentException if the place holds fewer tokens than the weight
      */
     public void step() {
-        if (this.getPlace().getToken() < this.getWeight()) {
+        if (this.getPlace().getTokens() < this.getWeight()) {
             throw new IllegalArgumentException("Requirement 7: removing more tokens than the place holds must not make it negative");
         }
-        this.getPlace().removeToken(this.getWeight());
+        for (int i = 1; i <= this.getWeight(); i++){
+            this.getPlace().removeToken();
+        }
     }
     
     /**

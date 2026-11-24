@@ -1,9 +1,11 @@
 package org.pneditor.petrinet.models.myPetri;
 
+import org.pneditor.petrinet.AbstractPlace;
+
 /**
  * A place of a Petri net. It has a name and holds a non-negative number of tokens.
  */
-public class Place {
+public class Place extends AbstractPlace {
 
     private int token;
     private String name;
@@ -16,6 +18,7 @@ public class Place {
      * @throws IllegalArgumentException if token is negative
      */
     public Place(String name, int token) {
+        super(name);
         this.name = name;
         if (token < 0) {
             throw new IllegalArgumentException("token must be non-negative");
@@ -46,8 +49,15 @@ public class Place {
      *
      * @return the number of tokens
      */
-    public int getToken() {
+    public int getTokens() {
         return this.token;
+    }
+
+    public void setTokens(int newtoken) {
+        if (newtoken < 0) {
+            throw new IllegalArgumentException("newtoken must be non-negative");
+        }
+        this.token = newtoken;
     }
 
     /**
@@ -56,11 +66,8 @@ public class Place {
      * @param incrementToken the number of tokens to add
      * @throws IllegalArgumentException if incrementToken is negative
      */
-    public void addToken(int incrementToken) {
-        if (incrementToken < 0) {
-            throw new IllegalArgumentException("incrementToken must be non-negative");
-        }
-        this.token += incrementToken;
+    public void addToken() {
+        this.token += 1;
     }
 
     /**
@@ -69,14 +76,11 @@ public class Place {
      * @param incrementToken the number of tokens to remove
      * @throws IllegalArgumentException if incrementToken is negative or if there are not enough tokens to remove
      */
-    public void removeToken(int incrementToken) {
-        if (incrementToken < 0) {
-            throw new IllegalArgumentException("incrementToken must be non-negative");
-        }
-        if (this.token < incrementToken) {
+    public void removeToken() {
+        if (this.token >= 1) {
             throw new IllegalArgumentException("Not enough tokens to remove");
         }
-        this.token -= incrementToken;
+        this.token -= 1;
     }
 
     /**
@@ -85,7 +89,7 @@ public class Place {
      * @return the description, e.g. "Place (P0) : 2"
      */
     public String toString() {
-        return "Place (" + this.getName() + ") : " + this.getToken();
+        return "Place (" + this.getName() + ") : " + this.getTokens();
     }
     
 }
