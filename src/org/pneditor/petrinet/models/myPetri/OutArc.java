@@ -1,5 +1,8 @@
 package org.pneditor.petrinet.models.myPetri;
 
+import org.pneditor.petrinet.AbstractNode;
+import org.pneditor.petrinet.ResetArcMultiplicityException;
+
 /**
  * Outgoing arc: goes from a {@link Transition} to a {@link Place}.
  *
@@ -33,5 +36,40 @@ public class OutArc extends Arc {
      */
     public String toString() {
         return "Outgoing arc (" + this.getName() + ") : " + this.getWeight();
+    }
+
+    @Override
+    public AbstractNode getSource() {
+        return this.getSource();
+    }
+
+    @Override
+    public AbstractNode getDestination() {
+        return this.getPlace();
+    }
+
+    @Override
+    public boolean isReset() {
+        return false;
+    }
+
+    @Override
+    public boolean isRegular() {
+        return true;
+    }
+
+    @Override
+    public boolean isInhibitory() {
+        return false;
+    }
+
+    @Override
+    public int getMultiplicity() throws ResetArcMultiplicityException {
+        return this.getWeight();
+    }
+
+    @Override
+    public void setMultiplicity(int multiplicity) throws ResetArcMultiplicityException {
+        this.setWeight(multiplicity);
     }
 }
