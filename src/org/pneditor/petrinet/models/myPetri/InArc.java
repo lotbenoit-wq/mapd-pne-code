@@ -88,4 +88,5 @@ public class InArc extends Arc{
     @Override
     public void setMultiplicity(int multiplicity) throws ResetArcMultiplicityException {
         this.setWeight(multiplicity);
+    }
 }
