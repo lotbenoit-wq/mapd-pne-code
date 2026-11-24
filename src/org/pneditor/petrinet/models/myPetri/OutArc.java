@@ -26,7 +26,9 @@ public class OutArc extends Arc {
      * Adds to the place as many tokens as the weight of the arc.
      */
     public void step() {
-        this.getPlace().addToken(this.getWeight());
+        for (int i = 1; i <= this.getWeight(); i++) {
+            this.getPlace().addToken();
+        }
     }
 
     /**

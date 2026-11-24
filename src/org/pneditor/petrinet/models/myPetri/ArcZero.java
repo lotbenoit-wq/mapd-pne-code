@@ -24,7 +24,7 @@ public class ArcZero extends InArc {
      */
     @Override 
     public boolean isActive(){
-        return this.getPlace().getToken() == 0;
+        return this.getPlace().getTokens() == 0;
     }
 
     /**
@@ -34,7 +34,7 @@ public class ArcZero extends InArc {
      */
     @Override 
     public void step() {
-        if (this.getPlace().getToken() != 0) {
+        if (this.getPlace().getTokens() != 0) {
             throw new IllegalArgumentException("A zero arc cannot be stepped when its place is not empty");
         }
         return ;
