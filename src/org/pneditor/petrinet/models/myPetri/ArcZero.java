@@ -61,5 +61,9 @@ public class ArcZero extends InArc {
         return "Zero arc (" + this.getName() + ")";
     }
     
+    @Override 
+    public boolean isInhibitory(){
+        return true;
+    }
 
 }

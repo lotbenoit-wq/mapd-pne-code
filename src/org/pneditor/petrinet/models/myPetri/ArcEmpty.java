@@ -64,5 +64,9 @@ public class ArcEmpty extends InArc {
     public String toString() {
         return "Emptying arc (" + this.getName() + ")";
     }
-    
+
+    @Override 
+    public boolean isReset(){
+        return true;
+    }
 }

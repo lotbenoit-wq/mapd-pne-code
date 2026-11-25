@@ -1,9 +1,8 @@
 package org.pneditor.petrinet.models.myPetri;
-
 /**
  * Service interface to build and modify a Petri net.
  */
-public interface PetriLatticeInterface {
+public interface PetriLatticeInterface{
 
     // public Place addPlace(int token);
 
@@ -13,7 +12,7 @@ public interface PetriLatticeInterface {
      * @param name the name of the transition
      * @return the new transition
      */
-    public Transition addTransition(String name);
+    public abstract Transition addTransition(String name);
 
     /**
      * Adds a place to the net.
