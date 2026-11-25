@@ -77,7 +77,7 @@ public class Place extends AbstractPlace {
      * @throws IllegalArgumentException if incrementToken is negative or if there are not enough tokens to remove
      */
     public void removeToken() {
-        if (this.token >= 1) {
+        if (this.token <= 0) {
             throw new IllegalArgumentException("Not enough tokens to remove");
         }
         this.token -= 1;

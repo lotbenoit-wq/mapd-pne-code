@@ -13,8 +13,8 @@ public class ArcZero extends InArc {
      * @param name  the name of the arc
      * @param place the source place
      */
-    public ArcZero(String name, Place place) {
-        super(name, 1, place);
+    public ArcZero(String name, Place place, Transition transition) {
+        super(name, 0, place, transition);
     }
 
     /**
@@ -48,7 +48,7 @@ public class ArcZero extends InArc {
      */
     @Override
     public void setWeight(int newWeight) {
-        throw new UnsupportedOperationException("A zero arc cannot have a weight");
+        // throw new UnsupportedOperationException("A zero arc cannot have a weight");
     }
 
     /**

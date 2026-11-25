@@ -18,8 +18,8 @@ public class OutArc extends Arc {
      * @param place  the destination place
      * @throws IllegalArgumentException if weight is negative
      */
-    public OutArc(String name, int weight, Place place) {
-        super(name, weight, place);
+    public OutArc(String name, int weight, Place place, Transition transition) {
+        super(name, weight, place, transition);
     }
     
     /**
@@ -42,7 +42,7 @@ public class OutArc extends Arc {
 
     @Override
     public AbstractNode getSource() {
-        return this.getSource();
+        return this.getTransition();
     }
 
     @Override

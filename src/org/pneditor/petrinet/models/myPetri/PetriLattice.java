@@ -106,7 +106,7 @@ public class PetriLattice implements PetriLatticeInterface{
                 throw new IllegalArgumentException("Transition " + transition.getName() + " already has an incoming arc from place " + place.getName());
             }
         }
-        a = new InArc(name, weight, place);
+        a = new InArc(name, weight, place, transition);
         transition.getInArcs().add(a);
         this.arcs.add(a);
         return a;
@@ -131,7 +131,7 @@ public class PetriLattice implements PetriLatticeInterface{
                 throw new IllegalArgumentException("Transition " + transition.getName() + " already has an outgoing arc to place " + place.getName());
             }
         }
-        a = new OutArc(name , weight, place);
+        a = new OutArc(name , weight, place, transition);
         transition.getOutArcs().add(a);
         this.arcs.add(a);
         return a;
@@ -150,12 +150,13 @@ public class PetriLattice implements PetriLatticeInterface{
     @Override
     public ArcZero addArcZero(String name, Place place, Transition transition) {
         ArcZero a;
+        System.out.println(transition.getInArcs());
         for (Arc arc : transition.getInArcs()){
             if (arc.getPlace().equals(place)){
                 throw new IllegalArgumentException("Transition " + transition.getName() + " already has an incoming arc from place " + place.getName());
             }
         }
-        a = new ArcZero(name, place);
+        a = new ArcZero(name, place, transition);
         transition.getInArcs().add(a);
         this.arcs.add(a);
         return a;
@@ -179,7 +180,7 @@ public class PetriLattice implements PetriLatticeInterface{
                 throw new IllegalArgumentException("Transition " + transition.getName() + " already has an incoming arc from place " + place.getName());
             }
         }
-        a = new ArcEmpty(name, place);
+        a = new ArcEmpty(name, place, transition);
         transition.getInArcs().add(a);
         this.arcs.add(a);
         return a;    
@@ -291,10 +292,8 @@ public class PetriLattice implements PetriLatticeInterface{
         Transition t1 = PL1.addTransition("t1");
         Place p1 = PL1.addPlace("p1", 5);
         Place p2 = PL1.addPlace("p2", 2);
-        InArc arcin = new InArc("a1", 1, p1);
-        t1.addInArc(arcin);
-        OutArc arcout = new OutArc("a2", 10, p2);
-        t1.addOutArc(arcout);
+        InArc arcin = new InArc("a1", 1, p1, t1);
+        OutArc arcout = new OutArc("a2", 10, p2, t1);
         System.out.println(PL1.toString());
         t1.step();
         System.out.println(PL1.toString());

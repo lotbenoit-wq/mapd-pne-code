@@ -14,8 +14,8 @@ public class ArcEmpty extends InArc {
      * @param name  the name of the arc
      * @param place the source place
      */
-    public ArcEmpty(String name, Place place) {
-        super(name, 1, place);
+    public ArcEmpty(String name, Place place, Transition transition) {
+        super(name, 0, place, transition);
     }
 
     /**
@@ -24,7 +24,7 @@ public class ArcEmpty extends InArc {
      * @return true if the place holds at least one token
      */
     @Override 
-    public boolean isActive(){
+    public boolean isActive() {
         return this.getPlace().getTokens() > 0;
     }
 
@@ -52,7 +52,7 @@ public class ArcEmpty extends InArc {
      */
     @Override
     public void setWeight(int newWeight) {
-        throw new UnsupportedOperationException("An emptying arc cannot have a weight");
+        // throw new UnsupportedOperationException("An emptying arc cannot have a weight");
     }
 
     /**

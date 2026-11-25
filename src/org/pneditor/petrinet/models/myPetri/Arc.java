@@ -14,6 +14,7 @@ public abstract class Arc extends AbstractArc{
     private String name;
     private int weight;
     private Place place;
+    private Transition transition;
 
     /**
      * Creates an arc.
@@ -23,13 +24,14 @@ public abstract class Arc extends AbstractArc{
      * @param place  the place the arc is attached to
      * @throws IllegalArgumentException if weight is not positive
      */
-    public Arc(String name, int weight, Place place) {
+    public Arc(String name, int weight, Place place, Transition transition) {
         this.name = name;
-        if (weight <= 0) {
+        if (weight < 0) {
             throw new IllegalArgumentException("weight must be positive"); // Added following the other group's review remarks
         }
         this.weight = weight;
         this.place = place;
+        this.transition = transition;
     }
 
     /**
@@ -84,10 +86,14 @@ public abstract class Arc extends AbstractArc{
      * @throws IllegalArgumentException if newWeight not positive
      */
     public void setWeight(int newWeight) {
-        if (newWeight <= 0) {
+        if (newWeight < 0) {
             throw new IllegalArgumentException("weight must be positive"); // Added following the other group's review remarks
         }
         this.weight = newWeight;
+    }
+
+    public Transition getTransition() {
+        return this.transition;
     }
     
 }

@@ -19,8 +19,8 @@ public class InArc extends Arc{
      * @param place  the source place
      * @throws IllegalArgumentException if weight is negative
      */
-    public InArc(String name, int weight, Place place) {
-        super(name, weight, place);
+    public InArc(String name, int weight, Place place, Transition transition) {
+        super(name, weight, place, transition);
     }
 
     /**
@@ -62,7 +62,7 @@ public class InArc extends Arc{
 
     @Override
     public AbstractNode getDestination() {
-        return this.getDestination();
+        return this.getTransition();
     }
 
     @Override

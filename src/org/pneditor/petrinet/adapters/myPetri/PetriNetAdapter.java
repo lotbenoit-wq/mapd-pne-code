@@ -10,6 +10,7 @@ import org.pneditor.petrinet.UnimplementedCaseException;
 import org.pneditor.petrinet.models.myPetri.Place;
 import org.pneditor.petrinet.models.myPetri.Transition;
 import org.pneditor.petrinet.models.myPetri.PetriLattice;
+import org.pneditor.petrinet.models.myPetri.Arc;
 
 
 public class PetriNetAdapter extends PetriNetInterface{
@@ -17,58 +18,62 @@ public class PetriNetAdapter extends PetriNetInterface{
     PetriLattice p = new PetriLattice("petriNet");
     @Override
     public AbstractPlace addPlace() {
-        return p.addPlace("",0);
+        return p.addPlace("place",0); // we can set a static variable to set name to "place n°XX"
     }
 
     @Override
     public AbstractTransition addTransition() {
-        return p.addTransition("transition");
+        return p.addTransition("transition"); // we can set a static variable to set name to "transition n°XX"
     }
 
     @Override
     public AbstractArc addRegularArc(AbstractNode source, AbstractNode destination) throws UnimplementedCaseException {
-        //On a pas de régular arc sur PetriLattice
-        
+        if (source instanceof Place){
+            return p.addInArc("inArc", 0, (Place) source, (Transition) destination);
+        }
+        else if (source instanceof Transition) {
+            return p.addOutArc("outArc", 0, (Transition) source, (Place) destination);
+        }
+        else {
+            throw new UnimplementedCaseException("The source is neither a Place neither a Transition");
+        }
     }
 
     @Override
-    public AbstractArc addInhibitoryArc(AbstractPlace place, AbstractTransition transition){
-        return p.addArcZero("arczero", (Place) place, (Transition) transition);
+    public AbstractArc addInhibitoryArc(AbstractPlace place, AbstractTransition transition) {
+        throw new Error("No Arc Zero");
     }
 
     @Override
-    public AbstractArc addResetArc(AbstractPlace place, AbstractTransition transition){
-        return p.addArcEmpty("arcempty", (Place) place, (Transition) transition);
+    public AbstractArc addResetArc(AbstractPlace place, AbstractTransition transition) {
+        throw new Error("No Arc Empty");
     }
 
     @Override
     public void removePlace(AbstractPlace place) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'removePlace'");
+        p.removePlace((Place) place);
     }
 
     @Override
     public void removeTransition(AbstractTransition transition) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'removeTransition'");
+        p.removeTransition((Transition) transition);
     }
 
     @Override
     public void removeArc(AbstractArc arc) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'removeArc'");
+        p.removeArc((Arc) arc);
     }
 
     @Override
     public boolean isEnabled(AbstractTransition transition) throws ResetArcMultiplicityException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'isEnabled'");
+        Transition t = (Transition) transition;
+        return t.isStepable();
     }
 
     @Override
     public void fire(AbstractTransition transition) throws ResetArcMultiplicityException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'fire'");
+        Transition t = (Transition) transition;
+        t.step();
     }
     // Il faut récupérer les fonctions de PetriLatticeInterface et les envoyer à petriiNetInterface
     // Pour que celui ci puisse les utiliser.
