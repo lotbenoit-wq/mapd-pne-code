@@ -1,5 +1,7 @@
 package org.pneditor.petrinet.adapters.myPetri;
 
+import java.util.ListIterator;
+
 import org.pneditor.petrinet.AbstractArc;
 import org.pneditor.petrinet.AbstractNode;
 import org.pneditor.petrinet.AbstractPlace;
@@ -11,6 +13,7 @@ import org.pneditor.petrinet.models.myPetri.Place;
 import org.pneditor.petrinet.models.myPetri.Transition;
 import org.pneditor.petrinet.models.myPetri.PetriLattice;
 import org.pneditor.petrinet.models.myPetri.Arc;
+import org.pneditor.petrinet.models.myPetri.InArc;
 
 
 public class PetriNetAdapter extends PetriNetInterface{
@@ -29,6 +32,13 @@ public class PetriNetAdapter extends PetriNetInterface{
     @Override
     public AbstractArc addRegularArc(AbstractNode source, AbstractNode destination) throws UnimplementedCaseException {
         if (source instanceof Place){
+            //On a besoin de ce bloc si on veut changer un arc spécial en arc normal
+            //On retire l'arc spécial existant pour ajouter celui-ci
+            ListIterator<InArc> iter = ((Transition) destination).getInArcs().listIterator();
+            while (iter.hasNext()) {
+                Arc arc = iter.next();
+                if (arc.getPlace() == source){iter.remove();}; 
+            }
             return p.addInArc("inArc", 0, (Place) source, (Transition) destination);
         }
         else if (source instanceof Transition) {
@@ -40,13 +50,29 @@ public class PetriNetAdapter extends PetriNetInterface{
     }
 
     @Override
-    public AbstractArc addInhibitoryArc(AbstractPlace place, AbstractTransition transition) {
-        throw new Error("No Arc Zero");
+    public AbstractArc addInhibitoryArc(AbstractPlace place, AbstractTransition transition) throws UnimplementedCaseException{
+        if (place instanceof Place && transition instanceof AbstractTransition){
+            ListIterator<InArc> iter = ((Transition) transition).getInArcs().listIterator();
+            while (iter.hasNext()) {
+                Arc arc = iter.next();
+                if (arc.getPlace() == place){iter.remove();}; 
+            }
+            return p.addArcZero("ArcEmpty", (Place) place, (Transition) transition);
+        }
+        else{throw new UnimplementedCaseException("The source is neither a Place neither a Transition");}
     }
 
     @Override
-    public AbstractArc addResetArc(AbstractPlace place, AbstractTransition transition) {
-        throw new Error("No Arc Empty");
+    public AbstractArc addResetArc(AbstractPlace place, AbstractTransition transition) throws UnimplementedCaseException{
+        if (place instanceof Place && transition instanceof AbstractTransition){
+            ListIterator<InArc> iter = ((Transition) transition).getInArcs().listIterator();
+            while (iter.hasNext()) {
+                Arc arc = iter.next();
+                if (arc.getPlace() == place){iter.remove();};
+            }
+            return p.addArcEmpty("ArcZero", (Place) place, (Transition) transition);
+        }
+        else{throw new UnimplementedCaseException("The source is neither a Place neither a Transition");}
     }
 
     @Override
