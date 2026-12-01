@@ -26,3 +26,5 @@ The adapter may be simple or complex depending on the "distance" between your mo
 Code license: [GNU GPL v3](http://www.gnu.org/licenses/gpl.html)
 
 Requirements: Java SE 8+
+
+clé : sqp_576519345f46009e20bb1320e5f75aefb3453f43

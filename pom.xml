@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                              http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.pneditor</groupId>
+  <artifactId>mapd-pne-code</artifactId>
+  <version>1.0-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <properties>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- requis pour que SonarQube sache où trouver le code -->
+    <sonar.sources>src</sonar.sources>
+    <sonar.host.url>http://localhost:9000</sonar.host.url>
+    <sonar.projectKey>petrinet</sonar.projectKey>
+    <sonar.projectName>petrinet</sonar.projectName>
+  </properties>
+
+  <dependencies>
+    <!-- JUnit (tire hamcrest-core automatiquement, même version que dans lib/) -->
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.2</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- jars locaux fournis dans lib/, sans équivalent sur Maven Central -->
+    <dependency>
+      <groupId>org.pneditor</groupId>
+      <artifactId>pn-imta-initial-models-and-adapters</artifactId>
+      <version>1.0</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/lib/pn-imta-initial-models-and-adapters.jar</systemPath>
+    </dependency>
+
+    <dependency>
+      <groupId>javax.xml.bind</groupId>
+      <artifactId>javax.xml.bind-local</artifactId>
+      <version>1.0</version>
+      <scope>system</scope>
+      <systemPath>${project.basedir}/lib/javax.xml.bind.jar</systemPath>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <!-- ton code est dans src/ directement, pas src/main/java/ -->
+    <sourceDirectory>src</sourceDirectory>
+    <!-- tes futurs tests JUnit iront dans test/, même logique -->
+    <testSourceDirectory>test</testSourceDirectory>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <source>1.8</source>
+          <target>1.8</target>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.sonarsource.scanner.maven</groupId>
+        <artifactId>sonar-maven-plugin</artifactId>
+        <version>5.9.0.7382</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>
