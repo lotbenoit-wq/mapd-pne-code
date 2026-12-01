@@ -1,6 +1,6 @@
 package org.pneditor.petrinet.adapters.myPetri;
 
-import java.util.ListIterator;
+import java.util.ArrayList;
 
 import org.pneditor.petrinet.AbstractArc;
 import org.pneditor.petrinet.AbstractNode;
@@ -13,12 +13,11 @@ import org.pneditor.petrinet.models.myPetri.Place;
 import org.pneditor.petrinet.models.myPetri.Transition;
 import org.pneditor.petrinet.models.myPetri.PetriLattice;
 import org.pneditor.petrinet.models.myPetri.Arc;
-import org.pneditor.petrinet.models.myPetri.InArc;
-
 
 public class PetriNetAdapter extends PetriNetInterface{
     //On appelle les fonctions de notre modèle myPetri
     PetriLattice p = new PetriLattice("petriNet");
+
     @Override
     public AbstractPlace addPlace() {
         return p.addPlace("place",0); // we can set a static variable to set name to "place n°XX"
@@ -32,13 +31,6 @@ public class PetriNetAdapter extends PetriNetInterface{
     @Override
     public AbstractArc addRegularArc(AbstractNode source, AbstractNode destination) throws UnimplementedCaseException {
         if (source instanceof Place){
-            //On a besoin de ce bloc si on veut changer un arc spécial en arc normal
-            //On retire l'arc spécial existant pour ajouter celui-ci
-            ListIterator<InArc> iter = ((Transition) destination).getInArcs().listIterator();
-            while (iter.hasNext()) {
-                Arc arc = iter.next();
-                if (arc.getPlace() == source){iter.remove();}; 
-            }
             return p.addInArc("inArc", 1, (Place) source, (Transition) destination);
         }
         else if (source instanceof Transition) {
@@ -52,10 +44,11 @@ public class PetriNetAdapter extends PetriNetInterface{
     @Override
     public AbstractArc addInhibitoryArc(AbstractPlace place, AbstractTransition transition) throws UnimplementedCaseException{
         if (place instanceof Place && transition instanceof AbstractTransition){
-            ListIterator<InArc> iter = ((Transition) transition).getInArcs().listIterator();
-            while (iter.hasNext()) {
-                Arc arc = iter.next();
-                if (arc.getPlace() == place){iter.remove();}; 
+            ArrayList<Arc> copy = new ArrayList<>(((Transition) transition).getInArcs());
+            for (Arc arc : copy){
+                if (arc.getSource().equals(place)){
+                    p.removeArc(arc);
+                }
             }
             return p.addArcZero("ArcEmpty", (Place) place, (Transition) transition);
         }
@@ -65,10 +58,11 @@ public class PetriNetAdapter extends PetriNetInterface{
     @Override
     public AbstractArc addResetArc(AbstractPlace place, AbstractTransition transition) throws UnimplementedCaseException{
         if (place instanceof Place && transition instanceof AbstractTransition){
-            ListIterator<InArc> iter = ((Transition) transition).getInArcs().listIterator();
-            while (iter.hasNext()) {
-                Arc arc = iter.next();
-                if (arc.getPlace() == place){iter.remove();};
+            ArrayList<Arc> copy = new ArrayList<>(((Transition) transition).getInArcs());
+            for (Arc arc : copy){
+                if (arc.getSource().equals(place)){
+                    p.removeArc(arc);
+                }
             }
             return p.addArcEmpty("ArcZero", (Place) place, (Transition) transition);
         }

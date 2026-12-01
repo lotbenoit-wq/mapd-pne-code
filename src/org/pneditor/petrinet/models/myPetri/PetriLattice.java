@@ -150,7 +150,6 @@ public class PetriLattice implements PetriLatticeInterface{
     @Override
     public ArcZero addArcZero(String name, Place place, Transition transition) {
         ArcZero a;
-        System.out.println(transition.getInArcs());
         for (Arc arc : transition.getInArcs()){
             if (arc.getPlace().equals(place)){
                 throw new IllegalArgumentException("Transition " + transition.getName() + " already has an incoming arc from place " + place.getName());
