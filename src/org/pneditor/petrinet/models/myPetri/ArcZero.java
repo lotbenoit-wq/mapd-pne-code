@@ -66,4 +66,9 @@ public class ArcZero extends InArc {
         return true;
     }
 
+    @Override 
+    public boolean isRegular(){
+        return false;
+    }
+
 }

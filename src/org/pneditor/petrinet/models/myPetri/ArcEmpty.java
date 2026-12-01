@@ -69,4 +69,10 @@ public class ArcEmpty extends InArc {
     public boolean isReset(){
         return true;
     }
+
+    
+    @Override 
+    public boolean isRegular(){
+        return false;
+    }
 }

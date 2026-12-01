@@ -44,12 +44,6 @@ public class PetriNetAdapter extends PetriNetInterface{
     @Override
     public AbstractArc addInhibitoryArc(AbstractPlace place, AbstractTransition transition) throws UnimplementedCaseException{
         if (place instanceof Place && transition instanceof AbstractTransition){
-            ArrayList<Arc> copy = new ArrayList<>(((Transition) transition).getInArcs());
-            for (Arc arc : copy){
-                if (arc.getSource().equals(place)){
-                    p.removeArc(arc);
-                }
-            }
             return p.addArcZero("ArcEmpty", (Place) place, (Transition) transition);
         }
         else{throw new UnimplementedCaseException("The source is neither a Place neither a Transition");}
@@ -58,12 +52,6 @@ public class PetriNetAdapter extends PetriNetInterface{
     @Override
     public AbstractArc addResetArc(AbstractPlace place, AbstractTransition transition) throws UnimplementedCaseException{
         if (place instanceof Place && transition instanceof AbstractTransition){
-            ArrayList<Arc> copy = new ArrayList<>(((Transition) transition).getInArcs());
-            for (Arc arc : copy){
-                if (arc.getSource().equals(place)){
-                    p.removeArc(arc);
-                }
-            }
             return p.addArcEmpty("ArcZero", (Place) place, (Transition) transition);
         }
         else{throw new UnimplementedCaseException("The source is neither a Place neither a Transition");}
