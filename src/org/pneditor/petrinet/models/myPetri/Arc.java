@@ -1,6 +1,7 @@
 package org.pneditor.petrinet.models.myPetri;
 
 import org.pneditor.petrinet.AbstractArc;
+import org.pneditor.petrinet.ResetArcMultiplicityException;
 
 /**
  * Abstract base class of all arcs of a Petri net.
@@ -96,4 +97,29 @@ public abstract class Arc extends AbstractArc{
         return this.transition;
     }
     
+    @Override
+    public boolean isReset() {
+        return false;
+    }
+
+    @Override
+    public boolean isRegular() {
+        return true;
+    }
+
+    @Override
+    public boolean isInhibitory() {
+        return false;
+    }
+
+    
+    @Override
+    public int getMultiplicity() throws ResetArcMultiplicityException {
+        return this.getWeight();
+    }
+
+    @Override
+    public void setMultiplicity(int multiplicity) throws ResetArcMultiplicityException {
+        this.setWeight(multiplicity);
+    }
 }

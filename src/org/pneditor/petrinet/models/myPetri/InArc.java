@@ -64,29 +64,4 @@ public class InArc extends Arc{
     public AbstractNode getDestination() {
         return this.getTransition();
     }
-
-    @Override
-    public boolean isReset() {
-        return false;
-    }
-
-    @Override
-    public boolean isRegular() {
-        return true;
-    }
-
-    @Override
-    public boolean isInhibitory() {
-        return false;
-    }
-
-    @Override
-    public int getMultiplicity() throws ResetArcMultiplicityException {
-        return this.getWeight();
-    }
-
-    @Override
-    public void setMultiplicity(int multiplicity) throws ResetArcMultiplicityException {
-        this.setWeight(multiplicity);
-    }
 }
