@@ -39,10 +39,10 @@ public class PetriNetAdapter extends PetriNetInterface{
                 Arc arc = iter.next();
                 if (arc.getPlace() == source){iter.remove();}; 
             }
-            return p.addInArc("inArc", 0, (Place) source, (Transition) destination);
+            return p.addInArc("inArc", 1, (Place) source, (Transition) destination);
         }
         else if (source instanceof Transition) {
-            return p.addOutArc("outArc", 0, (Transition) source, (Place) destination);
+            return p.addOutArc("outArc", 1, (Transition) source, (Place) destination);
         }
         else {
             throw new UnimplementedCaseException("The source is neither a Place neither a Transition");
