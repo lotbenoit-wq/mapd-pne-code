@@ -27,4 +27,27 @@ Code license: [GNU GPL v3](http://www.gnu.org/licenses/gpl.html)
 
 Requirements: Java SE 8+
 
-clé : sqp_576519345f46009e20bb1320e5f75aefb3453f43
+## How to run 
+
+1. Prérequis
+- Un JDK (8 ou plus)
+- Maven, présent dans le PATH (3.10.2)
+- Git
+
+2. Cloner, compiler et tester
+git clone https://github.com/lotbenoit-wq/mapd-pne-code.git
+cd mapd-pne-code
+mvn test -Dtest=AllTests
+
+Une connexion Internet est nécessaire la première fois, pour que Maven télécharge ses dépendances. Les JAR locaux sont déjà versionnés dans lib/.
+
+3. Lancer l'éditeur
+Sous Windows :
+
+java -cp "target/classes;lib/*" org.pneditor.editor.Main
+
+Sous Linux ou macOS, remplacez le ; par : :
+
+java -cp "target/classes:lib/*" org.pneditor.editor.Main
+
+Dans un IDE, importez le projet comme projet Maven (via pom.xml), puis exécutez Main.java.
