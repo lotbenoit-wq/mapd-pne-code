@@ -1,7 +1,6 @@
 package org.pneditor.petrinet.models.myPetri;
 
 import org.pneditor.petrinet.AbstractNode;
-import org.pneditor.petrinet.ResetArcMultiplicityException;
 
 /**
  * Incoming arc: goes from a {@link Place} to a {@link Transition}.

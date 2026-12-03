@@ -291,8 +291,8 @@ public class PetriLattice implements PetriLatticeInterface{
         Transition t1 = PL1.addTransition("t1");
         Place p1 = PL1.addPlace("p1", 5);
         Place p2 = PL1.addPlace("p2", 2);
-        InArc arcin = new InArc("a1", 1, p1, t1);
-        OutArc arcout = new OutArc("a2", 10, p2, t1);
+        new InArc("a1", 1, p1, t1);
+        new OutArc("a2", 10, p2, t1);
         System.out.println(PL1.toString());
         t1.step();
         System.out.println(PL1.toString());
