@@ -81,6 +81,4 @@ public class PetriNetAdapter extends PetriNetInterface{
         Transition t = (Transition) transition;
         t.step();
     }
-    // Il faut récupérer les fonctions de PetriLatticeInterface et les envoyer à petriiNetInterface
-    // Pour que celui ci puisse les utiliser.
 }
