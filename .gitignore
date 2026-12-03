@@ -1,2 +1,4 @@
 sonarcube.bat
 *.class
+target/
+out/

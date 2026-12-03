@@ -1,7 +1,5 @@
 package org.pneditor.petrinet.adapters.myPetri;
 
-import java.util.ArrayList;
-
 import org.pneditor.petrinet.AbstractArc;
 import org.pneditor.petrinet.AbstractNode;
 import org.pneditor.petrinet.AbstractPlace;
