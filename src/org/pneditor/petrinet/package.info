@@ -1,0 +1,40 @@
+# Package Documentation
+
+## 1. Package Identification
+
+- **Package Name:** `org.pneditor.petrinet`
+
+## 2. General Description
+
+This package provides the implementation and execution mechanisms of a Petri net.
+
+It follows an adapter-based architecture, using the Adapter design pattern to decouple external requests from the underlying Petri net models.
+
+## 3. Responsibilities
+
+This package is responsible for:
+
+- Providing the core implementation of Petri nets.
+- Managing Petri net operations and execution.
+- Handling requests through an adapter layer.
+- Defining the common abstractions and structures required by Petri net models.
+
+## 4. Package Contents
+
+### 4.1. Adapter
+
+Contains the adapters responsible for translating and forwarding requests from the root package to the corresponding Petri net models.
+
+This layer isolates the external interface from the internal implementation of the Petri nets.
+
+### 4.2. Models
+
+Contains the concrete Petri net models and their associated classes.
+
+These models implement the Petri net structure and behavior and receive requests from the adapter layer.
+
+### 4.3. Abstract Classes
+
+Contains the abstract classes defining the common structure and behavior of Petri nets.
+
+These classes provide shared abstractions and serve as a foundation for concrete Petri net implementations.

@@ -13,7 +13,7 @@ import org.pneditor.petrinet.models.myPetri.PetriLattice;
 import org.pneditor.petrinet.models.myPetri.Arc;
 
 public class PetriNetAdapter extends PetriNetInterface{
-    //On appelle les fonctions de notre modèle myPetri
+    //The adapter calls the functions of the model MyPetri
     PetriLattice p = new PetriLattice("petriNet");
 
     @Override
