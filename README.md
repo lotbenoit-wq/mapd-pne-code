@@ -13,7 +13,7 @@ To use:
 2. Select the model used (the menu scans the org.pneditor.petrinet.adapters folder to build a list of available models and adapters). initial and imta are available. Places and transitions are displayed in different ways.
 3. Edit the PetriNet and fire transitions.
 
-You may experiment some unexpected exceptions. Especially if you mix models.
+You may experience some unexpected exceptions. Especially if you mix models.
 
 The pedagogical approach consists in:
 
@@ -29,28 +29,30 @@ Requirements: Java SE 8+
 
 ## How to run 
 
-1. Prérequis
-- Un JDK (8 ou plus)
-- Maven, présent dans le PATH (3.10.2)
+### 1. Prerequisites
+- A JDK (8 or higher)
+- Maven, added to the PATH (3.10.2)
 - Git
 
-2. Cloner, compiler et tester
+### 2. Clone, Compile, and Test
+```
 git clone https://github.com/lotbenoit-wq/mapd-pne-code.git
 cd mapd-pne-code
 mvn test -Dtest=AllTests
+```
 
-Une connexion Internet est nécessaire la première fois, pour que Maven télécharge ses dépendances. Les JAR locaux sont déjà versionnés dans lib/.
-
-3. Lancer l'éditeur
-Sous Windows :
-
+### 3. Launch the editor
+On Windows:
+```
 java -cp "target/classes;lib/*" org.pneditor.editor.Main
+```
 
-Sous Linux ou macOS, remplacez le ; par : :
-
+On Linux or macOS, replace ; with : :
+```
 java -cp "target/classes:lib/*" org.pneditor.editor.Main
+```
 
-Dans un IDE, importez le projet comme projet Maven (via pom.xml), puis exécutez Main.java.
+In an IDE, import the project as a Maven project (via pom.xml), then run Main.java.
 
 
 ## Adapter Design Pattern
@@ -62,133 +64,133 @@ The adapter layer acts as an intermediary between the root package and the Petri
 The models are located in `org.pneditor.petrinet.models` and the adapter is in `org.pneditor.petrinet.adapters`.
 
 
-## Description des tests
+## Test description
 
-84 tests JUnit 5, répartis en cinq classes. Ils sont adaptés du tutoriel JUnit fourni par l'enseignant. Chaque test repart d'un état neuf (`@BeforeEach`), donc l'ordre d'exécution n'a pas d'importance.
+84 JUnit 5 tests, split into five classes. They are adapted from the provided JUnit tutorial. Each test starts from a fresh state (`@BeforeEach`), so the execution order does not matter.
 
-`AllTests` lance `TestPlace`, `TestTransition`, `TestInArc`, `TestOutArc` et `TestPetriLattice`.
+`AllTests` runs `TestPlace`, `TestTransition`, `TestInArc`, `TestOutArc` and `TestPetriLattice`.
 
 ### `TestPlace` (10 tests)
 
-Avant chaque test : une place `P0` vide.
+Before each test: an empty place `P0`.
 
-| Test | Ce qui est vérifié |
+| Test | What is checked |
 |---|---|
-| `testConstructor` | `new Place("P3", 3)` a le bon nom et 3 jetons |
-| `testGetToken` | `P0` contient 0 jeton |
-| `testGetName` | `getName()` renvoie `P0` |
-| `testSetName` | `setName("P1")` change le nom |
-| `testToString` | L'affichage vaut `Place (P0) : 0` |
-| `testAddToken` | Ajouts successifs : 0 + 2 = 2, puis 2 + 3 = 5 |
-| `testRemoveToken` | Retraits successifs : 3 − 1 = 2, puis 2 − 2 = 0 |
-| `testConstructorNegativeTokens` | Créer une place avec −2 jetons lève `IllegalArgumentException` (exigence 7) |
-| `testRemoveTokenMoreThanAvailable` | Retirer 2 jetons d'une place qui n'en a qu'un lève `IllegalArgumentException` (exigence 7) |
-| `testAddTokenNegative` | `addToken(-3)` lève `IllegalArgumentException` (exigence 7) |
+| `testConstructor` | `new Place("P3", 3)` has the correct name and 3 tokens |
+| `testGetToken` | `P0` contains 0 tokens |
+| `testGetName` | `getName()` returns `P0` |
+| `testSetName` | `setName("P1")` changes the name |
+| `testToString` | The output is `Place (P0) : 0` |
+| `testAddToken` | Successive additions: 0 + 2 = 2, then 2 + 3 = 5 |
+| `testRemoveToken` | Successive removals: 3 − 1 = 2, then 2 − 2 = 0 |
+| `testConstructorNegativeTokens` | Creating a place with −2 tokens throws `IllegalArgumentException` (requirement 7) |
+| `testRemoveTokenMoreThanAvailable` | Removing 2 tokens from a place that only has one throws `IllegalArgumentException` (requirement 7) |
+| `testAddTokenNegative` | `addToken(-3)` throws `IllegalArgumentException` (requirement 7) |
 
 ### `TestTransition` (18 tests)
 
-Avant chaque test, le réseau du tutoriel est reconstruit :
+Before each test, the net from the tutorial is rebuilt:
 
 ```text
-P0 (1 jeton) --1--> T0 --2--> P1 (0 jeton) --1--> T1 --2--> P0
+P0 (1 token) --1--> T0 --2--> P1 (0 tokens) --1--> T1 --2--> P0
 ```
 
-Les tests d'arcs zéro et videurs ajoutent leur propre place et leur propre transition à ce réseau.
+The zero arc and emptying arc tests add their own place and transition to this net.
 
-| Test | Ce qui est vérifié |
+| Test | What is checked |
 |---|---|
-| `testConstructor` | Une transition neuve a le bon nom et aucun arc |
-| `testSetName` | `setName()` change le nom |
-| `testAddInArc` | `addInArc` crée un arc entrant de poids 2, relié à la bonne place, rangé dans la transition et dans le réseau |
-| `testAddOutArc` | Même chose pour `addOutArc` avec un arc sortant |
-| `testAddArcsDirectlyOnTransition` | `Transition.addInArc` et `addOutArc` rangent des arcs créés à la main |
-| `testOnlyOneInArcPerPlace` | Un 2e arc P0 → T0 lève `IllegalArgumentException` (exigence 3) |
-| `testOnlyOneOutArcPerPlace` | Un 2e arc T0 → P1 lève `IllegalArgumentException` (exigence 3) |
-| `testIsStepable` | T0 est tirable (P0 a le jeton demandé), T1 ne l'est pas (P1 est vide) |
-| `testStep` | Tirer T0 donne P0 = 0 et P1 = 2 ; ensuite T0 n'est plus tirable et T1 le devient |
-| `testStepNotStepableChangesNothing` | Tirer T1, non tirable, ne modifie aucune place |
-| `testTwoConsecutiveSteps` | Un 2e tir de T0 est sans effet (P0 = 0, P1 = 2) |
-| `testCycle` | Tirer T0 puis T1 donne P0 = 2 et P1 = 1 |
-| `testTransitionWithoutInArcIsStepable` | Une transition sans arc entrant, reliée à une place vide, est tirable, ajoute 1 jeton et reste tirable (cas proposé dans le cahier des charges) |
-| `testArcZeroEmptyPlaceStepable` | Avec un arc zéro sur une place vide, la transition est tirable |
-| `testArcZeroStepDoesNotModifyPlace` | Le tir par un arc zéro ne retire rien de la place source, et l'arc sortant ajoute bien 1 jeton |
-| `testArcZeroNonEmptyPlaceNotStepable` | Avec un arc zéro sur une place qui contient un jeton, la transition n'est pas tirable |
-| `testArcEmptyEmptiesPlace` | Avec un arc videur sur une place à 3 jetons, la transition est tirable et le tir vide la place |
-| `testArcEmptyEmptyPlaceNotStepable` | Avec un arc videur sur une place vide, la transition n'est pas tirable |
+| `testConstructor` | A new transition has the correct name and no arcs |
+| `testSetName` | `setName()` changes the name |
+| `testAddInArc` | `addInArc` creates an incoming arc of weight 2, connected to the correct place, stored in the transition and in the net |
+| `testAddOutArc` | Same for `addOutArc` with an outgoing arc |
+| `testAddArcsDirectlyOnTransition` | `Transition.addInArc` and `addOutArc` store manually created arcs |
+| `testOnlyOneInArcPerPlace` | A 2nd arc P0 → T0 throws `IllegalArgumentException` (requirement 3) |
+| `testOnlyOneOutArcPerPlace` | A 2nd arc T0 → P1 throws `IllegalArgumentException` (requirement 3) |
+| `testIsStepable` | T0 is fireable (P0 has the required token), T1 is not (P1 is empty) |
+| `testStep` | Firing T0 gives P0 = 0 and P1 = 2; then T0 is no longer fireable and T1 becomes fireable |
+| `testStepNotStepableChangesNothing` | Firing T1, which is not fireable, does not modify any place |
+| `testTwoConsecutiveSteps` | A 2nd firing of T0 has no effect (P0 = 0, P1 = 2) |
+| `testCycle` | Firing T0 then T1 gives P0 = 2 and P1 = 1 |
+| `testTransitionWithoutInArcIsStepable` | A transition with no incoming arc, connected to an empty place, is fireable, adds 1 token and remains fireable (case suggested in the specifications) |
+| `testArcZeroEmptyPlaceStepable` | With a zero arc on an empty place, the transition is fireable |
+| `testArcZeroStepDoesNotModifyPlace` | Firing through a zero arc removes nothing from the source place, and the outgoing arc does add 1 token |
+| `testArcZeroNonEmptyPlaceNotStepable` | With a zero arc on a place containing a token, the transition is not fireable |
+| `testArcEmptyEmptiesPlace` | With an emptying arc on a place with 3 tokens, the transition is fireable and firing empties the place |
+| `testArcEmptyEmptyPlaceNotStepable` | With an emptying arc on an empty place, the transition is not fireable |
 
 ### `TestInArc` (22 tests)
 
-Avant chaque test : une place `P0` vide et un arc entrant `A0` de poids 3 relié à `P0`. Les tests d'`ArcEmpty` et d'`ArcZero` créent leur propre arc (`AE0`, `AZ0`) sur cette même place.
+Before each test: an empty place `P0` and an incoming arc `A0` of weight 3 connected to `P0`. The `ArcEmpty` and `ArcZero` tests create their own arc (`AE0`, `AZ0`) on this same place.
 
-| Test | Ce qui est vérifié |
+| Test | What is checked |
 |---|---|
-| `testConstructorInArc` | `A0` a le bon nom, le poids 3 et la place `P0` |
-| `testConstructorInArcNegativeWeight` | Créer un arc de poids −1 ou 0 lève `IllegalArgumentException` |
-| `testGetWeight` | `getWeight()` renvoie 3 |
-| `testGetName` | `getName()` renvoie `A0` |
-| `testSetName` | `setName("A1")` change le nom |
-| `testGetPlace` | `getPlace()` renvoie la place `P0` |
-| `testSetPlace` | `setPlace()` relie l'arc à une autre place (`P1`) |
-| `testToString` | L'affichage vaut `Incoming arc (A0) : 3` |
-| `testSetWeight` | `setWeight(5)` change le poids |
-| `testSetWeightNegative` | `setWeight(-1)` lève `IllegalArgumentException` |
-| `testIsActive` | Rattaché à une transition, l'arc est inactif quand `P0` est vide et devient actif avec 3 jetons (poids) |
-| `testStep` | Tirer l'arc sur une place vide lève `IllegalArgumentException` ; avec 5 jetons, le tir en retire 3 (il en reste 2) |
-| `testConstructorArcEmpty` | `AE0` a le bon nom, un poids de 0 et la place `P0` |
-| `testIsActiveArcEmpty` | L'arc videur est inactif sur une place vide et actif dès qu'elle contient 1 jeton |
-| `testStepArcEmpty` | Tirer l'arc videur sur une place vide lève `IllegalArgumentException` ; avec 5 jetons, le tir vide la place |
-| `testSetWeightArcEmpty` | `setWeight(1)` sur un arc videur lève `UnsupportedOperationException` |
-| `testToStringArcEmpty` | L'affichage vaut `Emptying arc (AE0)` |
-| `testConstructorArcZero` | `AZ0` a le bon nom, un poids de 0 et la place `P0` |
-| `testIsActiveArcZero` | L'arc zéro est actif sur une place vide et inactif dès qu'elle contient 1 jeton |
-| `testStepArcZero` | Tirer l'arc zéro sur une place vide ne change rien ; avec 5 jetons, le tir lève `IllegalArgumentException` |
-| `testSetWeightArcZero` | `setWeight(1)` sur un arc zéro lève `UnsupportedOperationException` |
-| `testToStringArcZero` | L'affichage vaut `Zero arc (AZ0)` |
+| `testConstructorInArc` | `A0` has the correct name, weight 3 and place `P0` |
+| `testConstructorInArcNegativeWeight` | Creating an arc of weight −1 or 0 throws `IllegalArgumentException` |
+| `testGetWeight` | `getWeight()` returns 3 |
+| `testGetName` | `getName()` returns `A0` |
+| `testSetName` | `setName("A1")` changes the name |
+| `testGetPlace` | `getPlace()` returns the place `P0` |
+| `testSetPlace` | `setPlace()` connects the arc to another place (`P1`) |
+| `testToString` | The output is `Incoming arc (A0) : 3` |
+| `testSetWeight` | `setWeight(5)` changes the weight |
+| `testSetWeightNegative` | `setWeight(-1)` throws `IllegalArgumentException` |
+| `testIsActive` | Attached to a transition, the arc is inactive when `P0` is empty and becomes active with 3 tokens (weight) |
+| `testStep` | Firing the arc on an empty place throws `IllegalArgumentException`; with 5 tokens, firing removes 3 (2 remain) |
+| `testConstructorArcEmpty` | `AE0` has the correct name, a weight of 0 and place `P0` |
+| `testIsActiveArcEmpty` | The emptying arc is inactive on an empty place and active as soon as it contains 1 token |
+| `testStepArcEmpty` | Firing the emptying arc on an empty place throws `IllegalArgumentException`; with 5 tokens, firing empties the place |
+| `testSetWeightArcEmpty` | `setWeight(1)` on an emptying arc throws `UnsupportedOperationException` |
+| `testToStringArcEmpty` | The output is `Emptying arc (AE0)` |
+| `testConstructorArcZero` | `AZ0` has the correct name, a weight of 0 and place `P0` |
+| `testIsActiveArcZero` | The zero arc is active on an empty place and inactive as soon as it contains 1 token |
+| `testStepArcZero` | Firing the zero arc on an empty place changes nothing; with 5 tokens, firing throws `IllegalArgumentException` |
+| `testSetWeightArcZero` | `setWeight(1)` on a zero arc throws `UnsupportedOperationException` |
+| `testToStringArcZero` | The output is `Zero arc (AZ0)` |
 
 ### `TestOutArc` (11 tests)
 
-Avant chaque test : une place `P0` vide et un arc sortant `A0` de poids 3 relié à `P0`.
+Before each test: an empty place `P0` and an outgoing arc `A0` of weight 3 connected to `P0`.
 
-| Test | Ce qui est vérifié |
+| Test | What is checked |
 |---|---|
-| `testConstructorOutArc` | `A0` a le bon nom, le poids 3 et la place `P0` |
-| `testConstructorOutArcNegativeWeight` | Créer un arc de poids −1 ou 0 lève `IllegalArgumentException` |
-| `testGetWeight` | `getWeight()` renvoie 3 |
-| `testGetName` | `getName()` renvoie `A0` |
-| `testSetName` | `setName("A1")` change le nom |
-| `testGetPlace` | `getPlace()` renvoie la place `P0` |
-| `testSetPlace` | `setPlace()` relie l'arc à une autre place (`P1`) |
-| `testToString` | L'affichage vaut `Outgoing arc (A0) : 3` |
-| `testSetWeight` | `setWeight(5)` change le poids |
-| `testSetWeightNegative` | `setWeight(-1)` lève `IllegalArgumentException` |
-| `testStep` | Le tir ajoute 3 jetons à `P0` : 0 puis 3, puis 6 au 2e tir |
+| `testConstructorOutArc` | `A0` has the correct name, weight 3 and place `P0` |
+| `testConstructorOutArcNegativeWeight` | Creating an arc of weight −1 or 0 throws `IllegalArgumentException` |
+| `testGetWeight` | `getWeight()` returns 3 |
+| `testGetName` | `getName()` returns `A0` |
+| `testSetName` | `setName("A1")` changes the name |
+| `testGetPlace` | `getPlace()` returns the place `P0` |
+| `testSetPlace` | `setPlace()` connects the arc to another place (`P1`) |
+| `testToString` | The output is `Outgoing arc (A0) : 3` |
+| `testSetWeight` | `setWeight(5)` changes the weight |
+| `testSetWeightNegative` | `setWeight(-1)` throws `IllegalArgumentException` |
+| `testStep` | Firing adds 3 tokens to `P0`: from 0 to 3, then 6 on the 2nd firing |
 
 ### `TestPetriLattice` (23 tests)
 
-Avant chaque test : un réseau vide nommé `Petri1`. Les tests d'ajout et de suppression créent leurs propres places, transitions et arcs.
+Before each test: an empty net named `Petri1`. The add and remove tests create their own places, transitions and arcs.
 
-| Test | Ce qui est vérifié |
+| Test | What is checked |
 |---|---|
-| `testConstructor` | `new PetriLattice("Petri")` a le bon nom et aucune transition, place ni arc |
-| `testGetName` | `getName()` renvoie `Petri1` |
-| `testSetName` | `setName("Petri2")` change le nom |
-| `testAddPlace` | `addPlace` ajoute une place au réseau |
-| `testAddPlaceNegativeWeight` | Créer une place avec −1 jeton lève `IllegalArgumentException` |
-| `testGetPlaces` | `getPlaces()` renvoie les deux places ajoutées, dans l'ordre d'ajout |
-| `testGetPlacesEmpty` | Un réseau neuf n'a aucune place |
-| `testRemovePlace` | Supprimer une place reliée à un arc entrant retire la place et l'arc du réseau |
-| `testAddTransition` | `addTransition` ajoute une transition au réseau |
-| `testGetTransitions` | `getTransitions()` renvoie les deux transitions ajoutées, dans l'ordre d'ajout |
-| `testGetTransitionsEmpty` | Un réseau neuf n'a aucune transition |
-| `testRemoveTransition` | Supprimer une transition qui porte un arc entrant retire la transition et l'arc du réseau |
-| `testRemoveArc` | `removeArc(arc)` retire l'arc du réseau et de la liste des arcs entrants de sa transition |
-| `testGetArcs` | `getArcs()` renvoie l'arc ajouté |
-| `testGetArcsEmpty` | Un réseau neuf n'a aucun arc |
-| `testAddInArc` | `addInArc` ajoute un arc entrant au réseau |
-| `testAddInArcNegativeWeight` | Un arc entrant de poids −1 lève `IllegalArgumentException` |
-| `testAddInArcDuplicate` | Un 2e arc entrant entre la même place et la même transition lève `IllegalArgumentException` (exigence 3) |
-| `testAddOutArc` | `addOutArc` ajoute un arc sortant au réseau |
-| `testAddOutArcNegativeWeight` | Un arc sortant de poids −1 lève `IllegalArgumentException` |
-| `testAddOutArcDuplicate` | Un 2e arc sortant entre la même transition et la même place lève `IllegalArgumentException` (exigence 3) |
-| `testAddArcEmpty` | `addArcEmpty` ajoute un arc videur au réseau |
-| `testAddArcZero` | `addArcZero` ajoute un arc zéro au réseau |
+| `testConstructor` | `new PetriLattice("Petri")` has the correct name and no transitions, places or arcs |
+| `testGetName` | `getName()` returns `Petri1` |
+| `testSetName` | `setName("Petri2")` changes the name |
+| `testAddPlace` | `addPlace` adds a place to the net |
+| `testAddPlaceNegativeWeight` | Creating a place with −1 token throws `IllegalArgumentException` |
+| `testGetPlaces` | `getPlaces()` returns the two added places, in insertion order |
+| `testGetPlacesEmpty` | A new net has no places |
+| `testRemovePlace` | Removing a place connected to an incoming arc removes both the place and the arc from the net |
+| `testAddTransition` | `addTransition` adds a transition to the net |
+| `testGetTransitions` | `getTransitions()` returns the two added transitions, in insertion order |
+| `testGetTransitionsEmpty` | A new net has no transitions |
+| `testRemoveTransition` | Removing a transition that has an incoming arc removes both the transition and the arc from the net |
+| `testRemoveArc` | `removeArc(arc)` removes the arc from the net and from its transition's list of incoming arcs |
+| `testGetArcs` | `getArcs()` returns the added arc |
+| `testGetArcsEmpty` | A new net has no arcs |
+| `testAddInArc` | `addInArc` adds an incoming arc to the net |
+| `testAddInArcNegativeWeight` | An incoming arc of weight −1 throws `IllegalArgumentException` |
+| `testAddInArcDuplicate` | A 2nd incoming arc between the same place and the same transition throws `IllegalArgumentException` (requirement 3) |
+| `testAddOutArc` | `addOutArc` adds an outgoing arc to the net |
+| `testAddOutArcNegativeWeight` | An outgoing arc of weight −1 throws `IllegalArgumentException` |
+| `testAddOutArcDuplicate` | A 2nd outgoing arc between the same transition and the same place throws `IllegalArgumentException` (requirement 3) |
+| `testAddArcEmpty` | `addArcEmpty` adds an emptying arc to the net |
+| `testAddArcZero` | `addArcZero` adds a zero arc to the net |
